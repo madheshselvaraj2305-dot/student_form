@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #172554;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #dcfce7;
+            border-radius: 6px;
+            display: none;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Registration Portal</h1>
+    <p>Welcome to Our College</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#register">Registration</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container" id="register">
+
+    <h2>Student Registration</h2>
+
+    <form id="studentForm">
+
+        <label>Student Name</label>
+        <input type="text" id="name" placeholder="Enter name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="Enter email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter phone number"
+        pattern="[0-9]{10}" required>
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob" required>
+
+        <label>Gender</label>
+        <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Select Course</label>
+        <select id="course" required>
+            <option value="">Choose Course</option>
+            <option>BCA</option>
+            <option>B.Sc Computer Science</option>
+            <option>B.Com</option>
+            <option>MCA</option>
+            <option>MBA</option>
+        </select>
+
+        <label>Address</label>
+        <textarea id="address" placeholder="Enter address" required></textarea>
+
+        <button type="submit">Register Now</button>
+
+    </form>
+
+    <div id="result"></div>
+
+</div>
+
+<footer id="contact">
+    <p>Student Registration Portal | Contact Us</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+    document.getElementById("studentForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let course = document.getElementById("course").value;
+
+        let result = document.getElementById("result");
+
+        result.style.display = "block";
+
+        result.innerHTML =
+            "<h3>Registration Successful!</h3>" +
+            "<p>Student Name: " + name + "</p>" +
+            "<p>Email: " + email + "</p>" +
+            "<p>Course: " + course + "</p>";
+
+        document.getElementById("studentForm").reset();
+    });
+</script>
+
+</body>
+</html>
